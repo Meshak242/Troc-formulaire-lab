@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Formulaire Moment Troc</title>
+
+  <meta property="og:title" id="og-title" content="Formulaire Moment Troc">
+  <meta property="og:description" id="og-desc" content="8 questions rapides pour recevoir ton accès personnalisé.">
+  <meta property="og:image" id="og-image" content="">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap">
+
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --bg2: #EDEAE3;
+      --black: #1a1a1a;
+      --gold: #B8860B;
+      --gold-light: #D4A017;
+      --gold-bg: rgba(184,134,11,0.08);
+      --white: #FFFFFF;
+      --border: rgba(184,134,11,0.25);
+      --text: #2c2c2c;
+      --text-dim: #7a7a7a;
+      --radius: 12px;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── LICENCE ── */
+    #licence-page {
+      min-height: 100vh;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .licence-box {
+      max-width: 480px;
+      width: 100%;
+      background: #222;
+      border: 1px solid rgba(184,134,11,0.3);
+      border-radius: 4px;
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .licence-box::before {
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0;
+      height:2px;
+      background: linear-gradient(90deg, transparent, #B8860B, transparent);
+    }
+
+    .licence-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: #F7F4EF;
+      margin-bottom: 12px;
+    }
+
+    .licence-title span { color: #B8860B; font-style: italic; }
+
+    .licence-sub {
+      font-size: 13px;
+      color: rgba(247,244,239,0.5);
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .licence-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,134,11,0.2);
+      border-radius: 4px;
+      color: #F7F4EF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      padding: 14px 16px;
+      outline: none;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .licence-input:focus {
+      border-color: #B8860B;
+      box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+    }
+
+    .licence-input::placeholder {
+      color: rgba(247,244,239,0.2);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .licence-btn {
+      width: 100%;
+      padding: 16px;
+      background: #B8860B;
+      border: none;
+      color: #1a1a1a;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .licence-btn:hover { background: #D4A017; }
+
+    .licence-error {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #d4a017;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .licence-note {
+      margin-top: 20px;
+      font-size: 10px;
+      color: rgba(247,244,239,0.2);
+      text-align: center;
+    }
+
+    /* ── CONFIG ── */
+    #config-page {
+      min-height: 100vh;
+      background: #1a1a1a;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .config-box {
+      max-width: 560px;
+      width: 100%;
+      background: #222;
+      border: 1px solid rgba(184,134,11,0.3);
+      border-radius: 4px;
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .config-box::before {
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0;
+      height:2px;
+      background: linear-gradient(90deg, transparent, #B8860B, transparent);
+    }
+
+    .config-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(184,134,11,0.7);
+      margin-bottom: 8px;
+    }
+
+    .config-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #F7F4EF;
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .config-title span { color: #B8860B; font-style: italic; }
+
+    .config-field { margin-bottom: 20px; }
+
+    .config-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.5);
+      margin-bottom: 8px;
+    }
+
+    .config-label .opt {
+      color: rgba(184,134,11,0.5);
+      font-size: 9px;
+      margin-left: 6px;
+    }
+
+    .config-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,134,11,0.2);
+      border-radius: 4px;
+      color: #F7F4EF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .config-input:focus {
+      border-color: #B8860B;
+      box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+    }
+
+    .config-input::placeholder { color: rgba(247,244,239,0.2); }
+
+    .redirect-choice {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .redirect-opt {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,134,11,0.2);
+      border-radius: 4px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: center;
+      color: rgba(247,244,239,0.4);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .redirect-opt:hover { border-color: rgba(184,134,11,0.5); color: rgba(247,244,239,0.7); }
+
+    .redirect-opt.selected {
+      border-color: #B8860B;
+      background: rgba(184,134,11,0.1);
+      color: #D4A017;
+      font-weight: 500;
+    }
+
+    .redirect-link-field { margin-top: 12px; display: none; }
+    .redirect-link-field.visible { display: block; }
+
+    .config-btn {
+      width: 100%;
+      padding: 16px;
+      background: #B8860B;
+      border: none;
+      color: #1a1a1a;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 8px;
+      transition: background 0.3s;
+    }
+
+    .config-btn:hover { background: #D4A017; }
+
+    .generated-link-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(184,134,11,0.15);
+    }
+
+    .generated-link-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(247,244,239,0.5);
+      margin-bottom: 8px;
+    }
+
+    .generated-link-input {
+      width: 100%;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(184,134,11,0.2);
+      border-radius: 4px;
+      color: #B8860B;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      word-break: break-all;
+      outline: none;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(184,134,11,0.3);
+      color: #B8860B;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover { background: rgba(184,134,11,0.1); border-color: #B8860B; }
+
+    .config-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: rgba(247,244,239,0.25);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── FORMULAIRE ── */
+    #form-page { display: none; min-height: 100vh; }
+
+    .form-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .form-brand span { color: var(--gold); font-style: italic; }
+
+    .progress-bar-wrap {
+      flex: 1;
+      max-width: 200px;
+      height: 3px;
+      background: var(--bg2);
+      border-radius: 2px;
+      margin: 0 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .form-body {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .question-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      animation: slideIn 0.4s ease both;
+    }
+
+    @keyframes slideIn {
+      from { opacity:0; transform:translateY(16px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    .q-counter {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .q-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--black);
+      margin-bottom: 28px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .option-btn:hover { border-color: var(--gold); background: var(--gold-bg); }
+
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .option-btn.selected::after {
+      content: '✓';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .form-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .nav-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .nav-back:hover { border-color: var(--gold); color: var(--gold); }
+
+    .nav-next {
+      background: var(--black);
+      border: none;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .nav-next.active { opacity: 1; pointer-events: auto; }
+    .nav-next.active:hover { background: var(--gold); }
+
+    .final-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      text-align: center;
+      animation: slideIn 0.4s ease both;
+    }
+
+    .final-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--gold-bg);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 22px;
+    }
+
+    .final-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .final-sub {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .final-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 13px 16px;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.3s;
+      text-align: left;
+    }
+
+    .final-input:focus { border-color: var(--gold); }
+    .final-input::placeholder { color: var(--text-dim); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--black);
+      border: none;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover { background: var(--gold); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--black); }
+
+    .privacy-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* ── SUCCÈS ── */
+    #success-page {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: var(--bg);
+    }
+
+    .success-box {
+      max-width: 480px;
+      width: 100%;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 28px;
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .success-text {
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .success-cta {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .success-cta:hover { background: var(--gold); }
+
+    @media (max-width: 600px) {
+      .config-box, .licence-box { padding: 36px 24px; }
+      .redirect-choice { flex-direction: column; }
+      .question-card { padding: 28px 20px; }
+      .q-text { font-size: 20px; }
+      .form-header { flex-wrap: wrap; gap: 10px; }
+      .progress-bar-wrap { order: 3; max-width: 100%; width: 100%; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LICENCE -->
+<div id="licence-page">
+  <div class="licence-box">
+    <div class="licence-title">Moment <span>Troc</span></div>
+    <div class="licence-sub">Cet outil est protégé.<br>Saisis ta clé de licence pour continuer.</div>
+    <input type="text" class="licence-input" id="licence-input" placeholder="XXXX-XXXX-XXXX" maxlength="20" autocomplete="off">
+    <button class="licence-btn" id="licence-btn">Valider la licence →</button>
+    <div class="licence-error" id="licence-error"></div>
+    <div class="licence-note">Une clé = une activation. Contacte ton fournisseur pour obtenir une licence.</div>
+  </div>
+</div>
+
+<!-- CONFIG -->
+<div id="config-page">
+  <div class="config-box">
+    <div class="config-eyebrow">Moment Troc</div>
+    <div class="config-title">Configure ton<br><span>formulaire prospect</span></div>
+
+    <div class="config-field">
+      <label class="config-label">Nom de ton produit ou lead magnet</label>
+      <input class="config-input" type="text" id="cfg-produit" placeholder="Ex: Ebook Vente, Masterclass WhatsApp...">
+    </div>
+
+    <div class="config-field">
+      <label class="config-label">Ton business en une phrase</label>
+      <input class="config-input" type="text" id="cfg-business" placeholder="Ex: J'aide les freelances à vendre sur WhatsApp...">
+    </div>
+
+    <div class="config-field">
+      <label class="config-label">Image du produit <span class="opt">URL — pour le partage Facebook</span></label>
+      <input class="config-input" type="url" id="cfg-image" placeholder="https://ton-hebergeur.com/image.jpg">
+    </div>
+
+    <div class="config-field">
+      <label class="config-label">Email Formspree <span class="opt">pour recevoir tes leads</span></label>
+      <input class="config-input" type="email" id="cfg-formspree" placeholder="xyzabc@formspree.io">
+    </div>
+
+    <div class="config-field">
+      <label class="config-label">Rediriger le prospect vers</label>
+      <div class="redirect-choice">
+        <div class="redirect-opt selected" id="opt-leadmagnet">📥 Lead Magnet</div>
+        <div class="redirect-opt" id="opt-boutique">🛒 Boutique / Vente</div>
+      </div>
+      <div class="redirect-link-field visible" id="field-leadmagnet">
+        <input class="config-input" type="url" id="cfg-lien-lead" placeholder="https://lien-vers-ton-lead-magnet.com" style="margin-top:0;">
+      </div>
+      <div class="redirect-link-field" id="field-boutique">
+        <input class="config-input" type="url" id="cfg-lien-boutique" placeholder="https://chariow.com/ta-boutique" style="margin-top:0;">
+      </div>
+    </div>
+
+    <button class="config-btn" id="generate-link-btn">Générer mon lien prospect →</button>
+
+    <div class="generated-link-box" id="generated-link-box" style="display:none;">
+      <div class="generated-link-label">🔗 Ton lien prospect (à partager)</div>
+      <input type="text" class="generated-link-input" id="generated-link-input" readonly>
+      <button class="copy-btn" id="copy-link-btn">📋 Copier le lien</button>
+    </div>
+
+    <div class="config-note">
+      Le prospect ne verra jamais cette configuration.<br>
+      Ni vu ni connu — tu reçois les leads directement.
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAIRE PROSPECT -->
+<div id="form-page">
+  <div class="form-header">
+    <div class="form-brand">Moment <span>Troc</span></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-label" id="progress-label">Question 1 / 8</div>
+  </div>
+  <div class="form-body">
+    <div id="question-container"></div>
+  </div>
+</div>
+
+<!-- SUCCÈS -->
+<div id="success-page">
+  <div class="success-box">
+    <div class="success-icon">✦</div>
+    <div class="success-title">C'est parti.</div>
+    <div class="success-text" id="success-text">
+      Ton accès est en route.<br>Vérifie ta boîte mail dans quelques minutes.
+    </div>
+    <a href="#" id="success-cta" class="success-cta">Accéder maintenant →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ══════════════════════════════
+  // CLÉS DE LICENCE
+  // ══════════════════════════════
+  const MASTER_KEY = 'MKB2000-2022A';
+  const CLIENT_KEYS = [
+    'MT7X-4G2K-9P1L','MT3F-8H6D-2R9W','MT5Q-1Y7V-4B8N','MT9J-6C3X-0M5Z',
+    'MT2A-7S4E-1T6U','MT8R-5N2P-9K3H','MT4B-0F8G-6L7Y','MT1C-9D5W-3V0Q',
+    'MT6E-2H9J-8M4X','MT0K-3R7T-5Y1A'
+  ];
+  const ALL_KEYS = [MASTER_KEY, ...CLIENT_KEYS];
+
+  // Formspree Meshak — intégré en dur, invisible
+  const MASTER_FORMSPREE = 'https://formspree.io/f/mlgogblo';
+
+  // ══════════════════════════════
+  // QUESTIONS + SYSTÈME DE SCORE
+  // Profils : A=Automatiseur O=Optimiseur E=Élévateur L=Libérateur P=Protecteur(méfiance)
+  // ══════════════════════════════
+  const QUESTIONS = [
+    {
+      id: 'q1',
+      text: "Quand tu veux quelque chose, comment tu passes à l'acte ?",
+      options: [
+        { text: "Je cherche une méthode claire et je suis les étapes", score: { A: 2 } },
+        { text: "Je calcule si ça vaut vraiment le coup avant", score: { O: 2 } },
+        { text: "Je regarde si des gens que j'admire l'ont fait", score: { E: 2 } },
+        { text: "Je vérifie que c'est vraiment adapté à ma situation", score: { L: 2 } }
+      ]
+    },
+    {
+      id: 'q2',
+      text: "Ce qui te bloque le plus souvent avant de prendre une décision ?",
+      options: [
+        { text: "Je ne sais pas par où commencer", score: { A: 2 } },
+        { text: "Je ne suis pas sûr que le résultat vaut l'investissement", score: { O: 2 } },
+        { text: "J'ai peur que ça ne colle pas à l'image que je veux donner", score: { E: 2 } },
+        { text: "J'ai déjà essayé des trucs qui n'ont rien changé", score: { P: 2 } }
+      ]
+    },
+    {
+      id: 'q3',
+      text: "Tu as déjà acheté quelque chose et regretté après ?",
+      options: [
+        { text: "Oui, souvent — je fais beaucoup plus attention maintenant", score: { P: 3 } },
+        { text: "Oui, une fois — j'en ai tiré les leçons", score: { P: 1 } },
+        { text: "Rarement — je m'assure bien avant d'acheter", score: { O: 1 } },
+        { text: "Non — je fais confiance à mon instinct", score: { E: 1 } }
+      ]
+    },
+    {
+      id: 'q4',
+      text: "Entre deux options similaires, qu'est-ce qui fait la différence pour toi ?",
+      options: [
+        { text: "Celle qui est la plus simple à appliquer tout de suite", score: { A: 2 } },
+        { text: "Celle qui me rapporte le plus concrètement", score: { O: 2 } },
+        { text: "Celle qui correspond à l'image que je veux projeter", score: { E: 2 } },
+        { text: "Celle qui colle le mieux à ma situation précise", score: { L: 2 } }
+      ]
+    },
+    {
+      id: 'q5',
+      text: "Ce que les autres pensent de tes choix, ça compte pour toi ?",
+      options: [
+        { text: "Oui beaucoup — l'image que je renvoie est importante", score: { E: 3 } },
+        { text: "Un peu — mais c'est surtout le résultat concret qui compte", score: { O: 1 } },
+        { text: "Non — je fais ce qui me correspond, peu importe", score: { L: 2 } },
+        { text: "Ça dépend — si ce sont des gens que je respecte vraiment", score: { E: 1 } }
+      ]
+    },
+    {
+      id: 'q6',
+      text: "Quand une solution ne te convient pas parfaitement, tu fais quoi ?",
+      options: [
+        { text: "Je cherche quelqu'un qui peut l'adapter à moi", score: { L: 2 } },
+        { text: "Je continue quand même si la méthode est claire", score: { A: 2 } },
+        { text: "Je calcule si ça vaut quand même le coup", score: { O: 2 } },
+        { text: "J'abandonne — j'ai déjà perdu du temps avec des trucs qui ne marchent pas", score: { P: 2 } }
+      ]
+    },
+    {
+      id: 'q7',
+      text: "Ce qui te donne confiance en quelqu'un que tu ne connais pas ?",
+      options: [
+        { text: "Il montre des étapes concrètes et des cas proches de ma situation", score: { A: 2, P: 1 } },
+        { text: "Il prouve avec des chiffres réels et mesurables", score: { O: 2 } },
+        { text: "Il est reconnu et associé à des personnes sérieuses", score: { E: 2 } },
+        { text: "Il parle exactement de ma situation sans généraliser", score: { L: 2 } }
+      ]
+    },
+    {
+      id: 'q8',
+      text: "Ce que tu attends vraiment quand tu essaies quelque chose de nouveau ?",
+      options: [
+        { text: "Un résultat rapide et concret pour savoir si ça marche", score: { A: 2 } },
+        { text: "Un gain mesurable — du temps ou de l'argent", score: { O: 2 } },
+        { text: "Que ça renforce l'image que je construis", score: { E: 2 } },
+        { text: "Que ce soit vraiment fait pour moi — pas pour tout le monde", score: { L: 2 } }
+      ]
+    }
+  ];
+
+  // ══════════════════════════════
+  // ÉTAT
+  // ══════════════════════════════
+  let currentStep = 0;
+  let answers = {}; // { q1: { text, score } }
+  let config = {};
+
+  // ══════════════════════════════
+  // PAGES
+  // ══════════════════════════════
+  const licencePage  = document.getElementById('licence-page');
+  const configPage   = document.getElementById('config-page');
+  const formPage     = document.getElementById('form-page');
+  const successPage  = document.getElementById('success-page');
+  const progressBar  = document.getElementById('progress-bar');
+  const progressLabel= document.getElementById('progress-label');
+  const qContainer   = document.getElementById('question-container');
+
+  function showEl(el, mode) { el.style.display = mode || 'flex'; }
+  function hideEl(el) { el.style.display = 'none'; }
+
+  // ══════════════════════════════
+  // DÉCODAGE CONFIG DEPUIS URL
+  // ══════════════════════════════
+  function getParam(key) {
+    try {
+      return new URLSearchParams(window.location.search).get(key)
+        ? decodeURIComponent(new URLSearchParams(window.location.search).get(key))
+        : null;
+    } catch(e) { return null; }
+  }
+
+  function encodeConfig(cfg) {
+    try {
+      // Clés courtes pour réduire la taille du lien
+      const short = {};
+      if (cfg.produit)       short.p = cfg.produit;
+      if (cfg.business)      short.b = cfg.business;
+      if (cfg.image)         short.i = cfg.image;
+      if (cfg.formspree)     short.f = cfg.formspree;
+      if (cfg.redirect)      short.r = cfg.redirect;
+      if (cfg.redirectType)  short.t = cfg.redirectType;
+      return btoa(unescape(encodeURIComponent(JSON.stringify(short))));
+    }
+    catch(e) { return ''; }
+  }
+
+  function decodeConfig(str) {
+    try {
+      const short = JSON.parse(decodeURIComponent(escape(atob(str))));
+      // Support ancien format (clés longues) et nouveau (clés courtes)
+      return {
+        produit:      short.produit      || short.p || '',
+        business:     short.business     || short.b || '',
+        image:        short.image        || short.i || '',
+        formspree:    short.formspree    || short.f || '',
+        redirect:     short.redirect     || short.r || '',
+        redirectType: short.redirectType || short.t || ''
+      };
+    }
+    catch(e) { return null; }
+  }
+
+  // ══════════════════════════════
+  // INIT
+  // ══════════════════════════════
+  function init() {
+    const cfgParam = getParam('cfg');
+    if (cfgParam) {
+      const decoded = decodeConfig(cfgParam);
+      if (decoded) {
+        config = decoded;
+        applyOGTags();
+        hideEl(licencePage);
+        showEl(formPage, 'block');
+        renderStep();
+      } else {
+        showEl(licencePage);
+      }
+    } else {
+      showEl(licencePage);
+    }
+  }
+
+  function applyOGTags() {
+    if (config.produit) {
+      document.getElementById('og-title').setAttribute('content', config.produit);
+      document.getElementById('page-title').textContent = config.produit + ' — Moment Troc';
+    }
+    if (config.image) {
+      document.getElementById('og-image').setAttribute('content', config.image);
+    }
+  }
+
+  // ══════════════════════════════
+  // LICENCE
+  // ══════════════════════════════
+  document.getElementById('licence-btn').addEventListener('click', function() {
+    const val = document.getElementById('licence-input').value.trim().toUpperCase();
+    if (ALL_KEYS.includes(val)) {
+      document.getElementById('licence-error').textContent = '';
+      hideEl(licencePage);
+      showEl(configPage);
+    } else {
+      document.getElementById('licence-error').textContent = 'Clé invalide. Vérifie et réessaie.';
+      const inp = document.getElementById('licence-input');
+      inp.style.borderColor = 'rgba(200,80,80,0.6)';
+      setTimeout(function() { inp.style.borderColor = ''; }, 2000);
+    }
+  });
+
+  document.getElementById('licence-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('licence-btn').click();
+  });
+
+  // ══════════════════════════════
+  // CONFIG — REDIRECTION
+  // ══════════════════════════════
+  let redirectChoice = 'leadmagnet';
+
+  document.getElementById('opt-leadmagnet').addEventListener('click', function() {
+    redirectChoice = 'leadmagnet';
+    document.getElementById('opt-leadmagnet').classList.add('selected');
+    document.getElementById('opt-boutique').classList.remove('selected');
+    document.getElementById('field-leadmagnet').classList.add('visible');
+    document.getElementById('field-boutique').classList.remove('visible');
+  });
+
+  document.getElementById('opt-boutique').addEventListener('click', function() {
+    redirectChoice = 'boutique';
+    document.getElementById('opt-boutique').classList.add('selected');
+    document.getElementById('opt-leadmagnet').classList.remove('selected');
+    document.getElementById('field-boutique').classList.add('visible');
+    document.getElementById('field-leadmagnet').classList.remove('visible');
+  });
+
+  // ══════════════════════════════
+  // GÉNÉRATION DU LIEN
+  // ══════════════════════════════
+  document.getElementById('generate-link-btn').addEventListener('click', function() {
+    const produit      = document.getElementById('cfg-produit').value.trim();
+    const business     = document.getElementById('cfg-business').value.trim();
+    const image        = document.getElementById('cfg-image').value.trim();
+    const formspree    = document.getElementById('cfg-formspree').value.trim();
+    const lienLead     = document.getElementById('cfg-lien-lead').value.trim();
+    const lienBoutique = document.getElementById('cfg-lien-boutique').value.trim();
+
+    if (!produit)   { alert('Indique le nom de ton produit.'); return; }
+    if (!formspree) { alert('Indique ton email Formspree.'); return; }
+
+    const redirectUrl = redirectChoice === 'boutique' ? lienBoutique : lienLead;
+    if (!redirectUrl) { alert('Indique le lien de redirection pour ton prospect.'); return; }
+
+    const cfg     = { produit, business, image, formspree, redirect: redirectUrl, redirectType: redirectChoice };
+    const encoded = encodeConfig(cfg);
+    const baseUrl = window.location.href.split('?')[0];
+    const longLink = baseUrl + '?cfg=' + encoded;
+
+    const linkInput = document.getElementById('generated-link-input');
+    const linkBox   = document.getElementById('generated-link-box');
+
+    linkInput.value = longLink;
+    linkBox.style.display = 'block';
+  });
+
+  document.getElementById('copy-link-btn').addEventListener('click', function() {
+    const input = document.getElementById('generated-link-input');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    try {
+      navigator.clipboard.writeText(input.value).then(function() {
+        document.getElementById('copy-link-btn').textContent = '✓ Copié !';
+        setTimeout(function() { document.getElementById('copy-link-btn').textContent = '📋 Copier le lien'; }, 2000);
+      });
+    } catch(e) {
+      document.execCommand('copy');
+      document.getElementById('copy-link-btn').textContent = '✓ Copié !';
+      setTimeout(function() { document.getElementById('copy-link-btn').textContent = '📋 Copier le lien'; }, 2000);
+    }
+  });
+
+  // ══════════════════════════════
+  // FORMULAIRE — NAVIGATION
+  // ══════════════════════════════
+  function updateProgress() {
+    const total = QUESTIONS.length + 1;
+    const pct   = Math.round(((currentStep + 1) / total) * 100);
+    progressBar.style.width = pct + '%';
+    if (currentStep < QUESTIONS.length) {
+      progressLabel.textContent = 'Question ' + (currentStep + 1) + ' / ' + QUESTIONS.length;
+    } else {
+      progressLabel.textContent = 'Dernière étape';
+    }
+  }
+
+  function renderStep() {
+    updateProgress();
+    if (currentStep < QUESTIONS.length) {
+      renderQuestion(QUESTIONS[currentStep]);
+    } else {
+      renderFinal();
+    }
+  }
+
+  function renderQuestion(q) {
+    const saved = answers[q.id] ? answers[q.id].text : null;
+
+    const optionsHTML = q.options.map(function(opt) {
+      const sel = saved === opt.text ? 'selected' : '';
+      return '<button class="option-btn ' + sel + '" data-text="' + escAttr(opt.text) + '" data-score="' + escAttr(JSON.stringify(opt.score)) + '">' + escHTML(opt.text) + '</button>';
+    }).join('');
+
+    const isFirst   = currentStep === 0;
+    const hasAnswer = saved !== null;
+
+    qContainer.innerHTML =
+      '<div class="question-card">' +
+        '<div class="q-counter">Question ' + (currentStep + 1) + ' sur ' + QUESTIONS.length + '</div>' +
+        '<div class="q-text">' + escHTML(q.text) + '</div>' +
+        '<div class="options-list">' + optionsHTML + '</div>' +
+        '<div class="form-nav">' +
+          '<button class="nav-back" id="btn-back"' + (isFirst ? ' style="visibility:hidden"' : '') + '>← Retour</button>' +
+          '<button class="nav-next' + (hasAnswer ? ' active' : '') + '" id="btn-next">Suivant →</button>' +
+        '</div>' +
+      '</div>';
+
+    qContainer.querySelectorAll('.option-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        qContainer.querySelectorAll('.option-btn').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        answers[q.id] = {
+          text: btn.getAttribute('data-text'),
+          score: JSON.parse(btn.getAttribute('data-score'))
+        };
+        document.getElementById('btn-next').classList.add('active');
+      });
+    });
+
+    document.getElementById('btn-back').addEventListener('click', function() {
+      if (currentStep > 0) { currentStep--; renderStep(); }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', function() {
+      if (!answers[q.id]) return;
+      currentStep++;
+      renderStep();
+    });
+  }
+
+  function renderFinal() {
+    qContainer.innerHTML =
+      '<div class="final-card">' +
+        '<div class="final-icon">✦</div>' +
+        '<div class="final-title">Presque là.</div>' +
+        '<div class="final-sub">Laisse ton prénom et ton email<br>pour recevoir ton accès personnalisé.</div>' +
+        '<input type="text" class="final-input" id="final-prenom" placeholder="Ton prénom">' +
+        '<input type="email" class="final-input" id="final-email" placeholder="Ton adresse email">' +
+        '<button class="submit-btn" id="submit-btn">Recevoir mon accès →</button>' +
+        '<div class="privacy-note">🔒 Tes informations restent confidentielles.</div>' +
+        '<div class="form-nav" style="margin-top:16px;">' +
+          '<button class="nav-back" id="btn-back-final">← Retour</button>' +
+          '<span></span>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('btn-back-final').addEventListener('click', function() {
+      currentStep--;
+      renderStep();
+    });
+
+    document.getElementById('submit-btn').addEventListener('click', function() {
+      const prenom = document.getElementById('final-prenom').value.trim();
+      const email  = document.getElementById('final-email').value.trim();
+      if (!prenom) { document.getElementById('final-prenom').focus(); return; }
+      if (!email || !email.includes('@')) { document.getElementById('final-email').focus(); return; }
+      submitForm(prenom, email);
+    });
+  }
+
+  // ══════════════════════════════
+  // CALCUL DU PROFIL
+  // ══════════════════════════════
+  function calculerProfil() {
+    const scores = { A: 0, O: 0, E: 0, L: 0, P: 0 };
+
+    Object.values(answers).forEach(function(ans) {
+      if (ans && ans.score) {
+        Object.keys(ans.score).forEach(function(k) {
+          scores[k] = (scores[k] || 0) + ans.score[k];
+        });
+      }
+    });
+
+    // Profil dominant (hors P)
+    const profilesMap = { A: 'Automatiseur', O: 'Optimiseur', E: 'Élévateur', L: 'Libérateur' };
+    let dominant = 'A';
+    let maxScore = -1;
+    ['A','O','E','L'].forEach(function(k) {
+      if (scores[k] > maxScore) { maxScore = scores[k]; dominant = k; }
+    });
+
+    // Score méfiance (Protecteur)
+    const scoreP = scores.P || 0;
+    let mefianceLabel = 'Faible';
+    if (scoreP >= 4) mefianceLabel = 'Élevée';
+    else if (scoreP >= 2) mefianceLabel = 'Modérée';
+
+    return {
+      profil: profilesMap[dominant],
+      profilCode: dominant,
+      scoresMemo: scores,
+      mefianceScore: scoreP,
+      mefianceLabel: mefianceLabel
+    };
+  }
+
+  // ══════════════════════════════
+  // DÉTECTION PAYS
+  // ══════════════════════════════
+  async function getPays() {
+    try {
+      const res = await fetch('https://ipapi.co/json/');
+      const data = await res.json();
+      return (data.country_name || 'Inconnu') + ' (' + (data.city || '') + ')';
+    } catch(e) {
+      return 'Inconnu';
+    }
+  }
+
+  // ══════════════════════════════
+  // SOUMISSION
+  // ══════════════════════════════
+  async function submitToFormspree(url, data) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      return res.ok;
+    } catch(e) { return false; }
+  }
+
+  async function submitForm(prenom, email) {
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours...';
+
+    const profil = calculerProfil();
+    const pays   = await getPays();
+
+    // Construction du payload complet
+    const payload = {
+      '👤 Prénom':           prenom,
+      '📧 Email':            email,
+      '🌍 Pays':             pays,
+      '🎯 Profil Moment Troc': profil.profil,
+      '⚠️ Méfiance':         profil.mefianceLabel + ' (' + profil.mefianceScore + ' pts)',
+      '📦 Produit configuré': config.produit || '',
+      '💼 Business':         config.business || '',
+      '🔀 Redirection':      config.redirectType || '',
+      '--- Réponses brutes ---': '---'
+    };
+
+    QUESTIONS.forEach(function(q, i) {
+      const ans = answers[q.id];
+      payload['Q' + (i+1) + ' — ' + q.text] = ans ? ans.text : 'Non répondu';
+    });
+
+    // Double envoi : Meshak + entrepreneur
+    const sends = [submitToFormspree(MASTER_FORMSPREE, payload)];
+
+    if (config.formspree && config.formspree.trim()) {
+      let entUrl = config.formspree.trim();
+      if (!entUrl.startsWith('http')) {
+        entUrl = 'https://formspree.io/f/' + entUrl;
+      }
+      if (entUrl !== MASTER_FORMSPREE) {
+        sends.push(submitToFormspree(entUrl, payload));
+      }
+    }
+
+    await Promise.all(sends);
+
+    // Affichage succès
+    hideEl(formPage);
+    showEl(successPage);
+
+    document.getElementById('success-text').innerHTML =
+      'Merci <strong>' + escHTML(prenom) + '</strong> !<br>' +
+      'Ton accès est prêt. Clique ci-dessous pour y accéder.';
+
+    const ctaLink = document.getElementById('success-cta');
+    if (config.redirect) {
+      ctaLink.href = config.redirect;
+      ctaLink.textContent = config.redirectType === 'boutique'
+        ? 'Accéder à la boutique →'
+        : 'Télécharger maintenant →';
+    } else {
+      ctaLink.style.display = 'none';
+    }
+  }
+
+  // ══════════════════════════════
+  // SÉCURITÉ
+  // ══════════════════════════════
+  function escHTML(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function escAttr(str) {
+    return String(str).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // ══════════════════════════════
+  // LANCEMENT
+  // ══════════════════════════════
+  init();
+
+})();
+</script>
+</body>
+</html>
